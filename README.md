@@ -2,7 +2,7 @@
 
 ## 1. 3-statements
 
-### Build 3-statement financial models
+### Build 3-statement financial models (Income Statement, Balance Sheet, and Cash Flow Statement)
 
 [Download 3-statements.xlsx](https://github.com/mohammadelmedawar/AI/raw/main/3-statements.xlsx)
 
