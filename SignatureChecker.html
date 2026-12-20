@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature checker (one sample)</title>
+<meta name="claude:search" content="An interactive training tool that shows how AI verifies handwritten signatures. One person signs on the first pad, then someone else copies it on the second pad beside it, and the AI compares shape, stroke order, direction and speed, gives a match score and replays both side by side. Works with a finger, stylus or mouse on phone or computer. Similar to a dynamic signature verification pad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff7f4,#2a201c);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5b5350,#c4b6b0);--line:light-dark(#e9c7bd,#4a3a33);--teal:light-dark(#0d7680,#3fb6bf);--claret:light-dark(#990f3d,#ff6f97);--pad:light-dark(#ffffff,#120d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+button{font:600 16px "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1200px;margin:0 auto;padding:28px 16px 12px}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+header p{margin:10px 0 0;color:var(--soft);max-width:62ch}
+</style>
+<header>
+<h1>Can the AI spot a copied signature?</h1>
+<p>Sign once, then let someone copy your signature on the second pad while the AI checks its shape, stroke order, direction and speed.</p>
+</header>
+
+<style>
+main{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:18px}
+.pads{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.pads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tag{display:inline-block;font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--soft);margin-bottom:10px}
+.tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.done{border-color:var(--teal);color:var(--teal)}
+.card h2{font-size:20px;font-weight:800;margin:0 0 4px}
+.card .hint{margin:0 0 12px;color:var(--soft);font-size:15px;min-height:2.6em}
+.padwrap{position:relative;border-radius:12px;background:var(--pad);border:2px dashed var(--line);touch-action:none}
+.padwrap.locked{border-style:solid;border-color:var(--teal)}
+.padwrap canvas{display:block;width:100%;height:clamp(200px,40vw,280px);touch-action:none;cursor:crosshair}
+.padwrap.locked canvas,.padwrap.off canvas{cursor:default}
+.base{position:absolute;left:8%;right:8%;bottom:26%;border-top:1px solid var(--line);pointer-events:none}
+.base::before{content:"×";position:absolute;left:-4px;top:-26px;color:var(--soft);font-size:20px}
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:10px;background:color-mix(in srgb,var(--pad) 82%,transparent);color:var(--soft);font-weight:600}
+.cover[hidden]{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row button.main{flex:1 1 180px}
+</style>
+<main>
+<div class="pads">
+  <section class="card" aria-label="Original signature">
+    <span class="tag on" id="tagA">1 · Original</span>
+    <h2 id="titleA">Sign your signature</h2>
+    <p class="hint" id="hintA">Use your finger, a stylus or the mouse. Sign the way you normally do.</p>
+    <div class="padwrap" id="wrapA"><canvas id="padA" aria-label="Original signature pad"></canvas><div class="base"></div></div>
+    <div class="row">
+      <button id="clearA">Clear</button>
+      <button id="saveA" class="main" disabled>Save signature</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Copy of the signature">
+    <span class="tag" id="tagB">2 · Copy</span>
+    <h2>Copy the signature here</h2>
+    <p class="hint" id="hintB">Hand the device to someone else. They copy the original while looking at it.</p>
+    <div class="padwrap off" id="wrapB"><canvas id="padB" aria-label="Copy signature pad"></canvas><div class="base"></div><div class="cover" id="coverB">Save the original signature first</div></div>
+    <div class="row">
+      <button id="clearB" disabled>Clear</button>
+      <button id="checkB" class="main" disabled>Check signature</button>
+    </div>
+  </section>
+</div>
+
+<style>
+#result h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.rgrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#verdict{font-size:15px;font-weight:600;display:inline-block;padding:4px 12px;border-radius:99px;margin-bottom:10px;background:var(--line);color:var(--ink)}
+#verdict.ok{background:var(--teal);color:#fff}#verdict.bad{background:var(--claret);color:#fff}
+.score{font-size:64px;font-weight:800;line-height:1;margin:6px 0 2px}
+.score small{font-size:20px;color:var(--soft)}
+.bars{display:grid;gap:12px;margin:16px 0 0}
+.bar label{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.bar label span{color:var(--soft);font-weight:400}
+.track{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.fill{height:100%;width:0;border-radius:99px;background:var(--teal);transition:width .6s}
+.fill.low{background:var(--claret)}
+.bar p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.replay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.replay figure{margin:0}
+.replay canvas{width:100%;aspect-ratio:2/1;background:var(--pad);border:1px solid var(--line);border-radius:8px;display:block}
+.replay figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+#empty p{color:var(--soft);max-width:75ch}
+</style>
+<section class="card" id="result" aria-live="polite">
+  <div id="empty">
+    <h2>How it decides</h2>
+    <p>An image-only check looks at the finished picture. This one records every point you draw, with its time, like the signing pad at a bank or courier. A good copy can match the shape and still fail on order, direction or speed.</p>
+    <p><b>Try this:</b> after saving your signature, copy it carefully but start from the end, or draw the strokes in a different order.</p>
+  </div>
+  <div id="out" hidden>
+    <div class="rgrid">
+      <div>
+        <span id="verdict">–</span>
+        <h2 id="headline">–</h2>
+        <div class="score" id="score">0<small> / 100 match</small></div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div>
+        <div class="row" style="margin-top:0"><button id="play" class="main">▶ Replay both</button></div>
+        <div class="replay">
+          <figure><canvas id="rA"></canvas><figcaption>Original signature</figcaption></figure>
+          <figure><canvas id="rB"></canvas><figcaption>Copy being checked</figcaption></figure>
+        </div>
+        <p style="font-size:14px;color:var(--soft);margin:10px 0 0">Numbered dots show where each stroke starts; the arrow shows its direction.</p>
+        <div class="row"><button id="again">Try another copy</button><button id="reset">Start over</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const probe = document.createElement('i'); probe.style.display='none'; document.body.appendChild(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color || '#1a1817'; };
+function fit(c){ const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = Math.round(r.width*d); c.height = Math.round(r.height*d); const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {w:r.width,h:r.height,x}; }
+
+// ---------- a signing pad ----------
+function makePad(canvas, onChange){
+  const pad = {strokes:[], enabled:true, asp:2};
+  let cur = null;
+  pad.redraw = ()=>{ const {w,h,x} = fit(canvas); pad.asp = w/(h||1); x.lineCap='round'; x.lineJoin='round'; x.lineWidth=3; x.strokeStyle=css('--ink');
+    for(const s of pad.strokes){ x.beginPath(); s.forEach((p,i)=> i? x.lineTo(p.x*w,p.y*h): x.moveTo(p.x*w,p.y*h)); if(s.length===1) x.lineTo(s[0].x*w+.1,s[0].y*h); x.stroke(); } };
+  const pt = e=>{ const r = canvas.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height, t:performance.now()}; };
+  canvas.addEventListener('pointerdown', e=>{ if(!pad.enabled) return; e.preventDefault(); canvas.setPointerCapture(e.pointerId); cur=[pt(e)]; pad.strokes.push(cur); pad.redraw(); });
+  canvas.addEventListener('pointermove', e=>{ if(!cur) return; e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for(const ev of evs) cur.push(pt(ev)); pad.redraw(); });
+  const end = ()=>{ if(cur){ cur=null; onChange(); } };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('touchmove', e=>{ if(pad.enabled) e.preventDefault(); }, {passive:false});
+  pad.clear = ()=>{ pad.strokes=[]; pad.redraw(); onChange(); };
+  pad.take = ()=>({strokes: pad.strokes.map(s=>s.slice()), asp: pad.asp});
+  return pad;
+}
+
+let original = null, last = null;
+const A = makePad($('padA'), ()=>{ $('saveA').disabled = !A.strokes.length || !A.enabled; });
+const B = makePad($('padB'), ()=>{ $('checkB').disabled = !B.strokes.length || !B.enabled; });
+B.enabled = false;
+
+// ---------- signature maths ----------
+function prep(sig){
+  const S = sig.strokes, asp = sig.asp, pts = S.flat(); let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+  pts.forEach(p=>{minx=Math.min(minx,p.x);maxx=Math.max(maxx,p.x);miny=Math.min(miny,p.y);maxy=Math.max(maxy,p.y);});
+  const sc = Math.max(maxx-minx, (maxy-miny)/asp, 1e-6), cx=(minx+maxx)/2, cy=(miny+maxy)/2;
+  const flat = S.map(s=>s.map(p=>({x:(p.x-cx)/sc, y:(p.y-cy)/asp/sc, t:p.t}))).flat();
+  const dur = flat[flat.length-1].t - flat[0].t;
+  // resample the path (including pen-up jumps) to N points in drawing order
+  const N=64, d=[0]; for(let i=1;i<flat.length;i++) d.push(d[i-1]+Math.hypot(flat[i].x-flat[i-1].x, flat[i].y-flat[i-1].y));
+  const L = d[d.length-1]||1e-6, seq=[]; let j=0;
+  for(let k=0;k<N;k++){ const tg=L*k/(N-1); while(j<d.length-2 && d[j+1]<tg) j++; const a=flat[j], b=flat[Math.min(j+1,flat.length-1)], seg=(d[j+1]-d[j])||1e-6, f=Math.min(1,Math.max(0,(tg-d[j])/seg)); seq.push({x:a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f}); }
+  seq.forEach((p,i)=>{ const a=seq[Math.max(0,i-1)], b=seq[Math.min(N-1,i+1)], m=Math.hypot(b.x-a.x,b.y-a.y)||1; p.dx=(b.x-a.x)/m; p.dy=(b.y-a.y)/m; });
+  return {seq, dur, n:S.length};
+}
+function chamfer(P,Q){ const h=(X,Y)=>X.reduce((s,p)=>s+Math.min(...Y.map(q=>Math.hypot(p.x-q.x,p.y-q.y))),0)/X.length; return (h(P,Q)+h(Q,P))/2; }
+function dtw(P,Q){ const n=P.length, m=Q.length, w=Math.round(n*0.25); let prev=new Array(m+1).fill(Infinity); prev[0]=0;
+  for(let i=1;i<=n;i++){ const row=new Array(m+1).fill(Infinity); for(let k=Math.max(1,i-w);k<=Math.min(m,i+w);k++){ const a=P[i-1], b=Q[k-1];
+    const c=Math.hypot(a.x-b.x,a.y-b.y) + 0.25*Math.hypot(a.dx-b.dx,a.dy-b.dy); row[k]=c+Math.min(prev[k],row[k-1],prev[k-1]); } prev=row; }
+  return prev[m]/(n+m); }
+const sc = (d,T)=> Math.max(0,Math.min(100, Math.round(100 - 50*d/T)));
+
+function check(orig, copy){
+  const Rf = prep(orig), Q = prep(copy);
+  const shape = sc(chamfer(Rf.seq,Q.seq), 0.06), order = sc(dtw(Rf.seq,Q.seq), 0.13);
+  const ratio = Q.dur/(Rf.dur||1), speed = sc(Math.abs(Math.log(ratio)), Math.log(1.8));
+  const cdiff = Math.abs(Q.n-Rf.n), strokesS = cdiff===0?100: cdiff===1?55: 15;
+  const total = Math.round(shape*.25 + order*.45 + speed*.2 + strokesS*.1);
+  const ok = total>=60 && order>=50 && speed>=35;
+  return {shape, order, speed, strokesS, total, ok, ratio, qn:Q.n, rn:Rf.n};
+}
+
+// ---------- flow ----------
+function setState(){
+  const saved = !!original;
+  A.enabled = !saved; B.enabled = saved;
+  $('wrapA').classList.toggle('locked', saved);
+  $('wrapB').classList.toggle('off', !saved); $('coverB').hidden = saved;
+  $('tagA').className = 'tag ' + (saved?'done':'on'); $('tagA').textContent = saved ? '1 · Original ✓' : '1 · Original';
+  $('tagB').className = 'tag ' + (saved?'on':'');
+  $('titleA').textContent = saved ? 'Original signature' : 'Sign your signature';
+  $('hintA').textContent = saved ? 'Saved. The person copying can look at it while they sign.' : 'Use your finger, a stylus or the mouse. Sign the way you normally do.';
+  $('clearA').textContent = saved ? 'Sign again' : 'Clear';
+  $('saveA').hidden = saved;
+  $('clearB').disabled = !saved; $('checkB').disabled = !saved || !B.strokes.length;
+}
+$('clearA').onclick = ()=>{ if(original){ reset(); } else A.clear(); };
+$('saveA').onclick = ()=>{ if(!A.strokes.length) return; original = A.take(); setState(); snap(); if(window.innerWidth<800) $('padB').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}); };
+$('clearB').onclick = ()=>B.clear();
+$('checkB').onclick = ()=>{ if(!B.strokes.length||!original) return; show(B.take()); };
+$('again').onclick = ()=>{ B.clear(); $('padB').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}); };
+$('reset').onclick = ()=>reset();
+function reset(){ original=null; last=null; A.strokes=[]; B.strokes=[]; A.redraw(); B.redraw(); setState(); $('saveA').disabled=true; $('out').hidden=true; $('empty').hidden=false; snap(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function show(copy){
+  const r = check(original, copy); last = copy;
+  $('empty').hidden=true; $('out').hidden=false;
+  const v=$('verdict'); v.className = r.ok?'ok':'bad'; v.textContent = r.ok?'Looks genuine':'Suspicious';
+  const weakest = [['shape',r.shape],['order',r.order],['speed',r.speed],['strokes',r.strokesS]].sort((a,b)=>a[1]-b[1])[0][0];
+  $('headline').textContent = r.ok ? 'Matches how the original was signed' : r.shape>=60 && weakest!=='shape' ? 'The shape matches, but the way it was drawn does not' : 'Does not match the original signature';
+  $('score').innerHTML = r.total+'<small> / 100 match</small>';
+  const sp = Math.abs(Math.log(r.ratio))<0.15 ? 'About the same speed as the original' : r.ratio>1 ? `${r.ratio.toFixed(1)}× slower than the original` : `${(1/r.ratio).toFixed(1)}× faster than the original`;
+  const rows = [
+    ['Shape', r.shape, 'How close the finished picture looks. This is all an image-only check can see.'],
+    ['Stroke order & direction', r.order, 'Whether the pen followed the same path, in the same order and direction.'],
+    ['Speed & rhythm', r.speed, sp + '. Copiers usually sign slowly and carefully.'],
+    ['Number of strokes', r.strokesS, `${r.qn} pen ${r.qn===1?'stroke':'strokes'} versus ${r.rn} in the original.`]
+  ];
+  $('bars').innerHTML = rows.map(([n,s,p])=>`<div class="bar"><label>${n}<span>${s}/100</span></label><div class="track"><div class="fill${s<50?' low':''}" data-w="${s}"></div></div><p>${p}</p></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+  drawStatic();
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ---------- drawing & replay ----------
+function frame(sig, w, h){ const pts=sig.strokes.flat(), asp=sig.asp; let a=1e9,b=1e9,c=-1e9,d=-1e9; pts.forEach(p=>{a=Math.min(a,p.x);c=Math.max(c,p.x);b=Math.min(b,p.y);d=Math.max(d,p.y);});
+  const sw=(c-a)*asp||1e-3, sh=(d-b)||1e-3, s=Math.min((w*0.86)/sw,(h*0.8)/sh); return p=>({x:w/2+(p.x-(a+c)/2)*asp*s, y:h/2+(p.y-(b+d)/2)*s}); }
+function paint(c, sig, upto){
+  const {w,h,x}=fit(c); const m=frame(sig,w,h); x.clearRect(0,0,w,h); x.lineCap='round'; x.lineJoin='round'; x.lineWidth=2.5; x.strokeStyle=css('--ink');
+  sig.strokes.forEach(s=>{ const pts=s.filter(p=>upto==null||p.t<=upto); if(!pts.length) return; x.beginPath(); pts.forEach((p,i)=>{const q=m(p); i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y);}); if(pts.length===1){const q=m(pts[0]);x.lineTo(q.x+.1,q.y);} x.stroke(); });
+  const claret=css('--claret'), teal=css('--teal'), ink=css('--ink');
+  sig.strokes.forEach((s,i)=>{ if(upto!=null && s[0].t>upto) return; const a=m(s[0]); const k=Math.min(s.length-1,6), b=m(s[k]);
+    x.fillStyle=claret; x.beginPath(); x.arc(a.x,a.y,9,0,7); x.fill(); x.fillStyle='#fff'; x.font='600 11px Libre Franklin,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(i+1,a.x,a.y+.5);
+    const ang=Math.atan2(b.y-a.y,b.x-a.x); if(isFinite(ang)&&k>0){ const tx=a.x+Math.cos(ang)*18, ty=a.y+Math.sin(ang)*18; x.strokeStyle=teal; x.lineWidth=2.5; x.beginPath(); x.moveTo(a.x+Math.cos(ang)*10,a.y+Math.sin(ang)*10); x.lineTo(tx,ty); x.lineTo(tx-Math.cos(ang-0.5)*7,ty-Math.sin(ang-0.5)*7); x.moveTo(tx,ty); x.lineTo(tx-Math.cos(ang+0.5)*7,ty-Math.sin(ang+0.5)*7); x.stroke(); x.strokeStyle=ink; } });
+}
+function drawStatic(){ if(!last||!original) return; paint($('rA'),original); paint($('rB'),last); }
+let anim;
+$('play').onclick = ()=>{ if(!last) return; cancelAnimationFrame(anim); const P=original, Q=last, a0=P.strokes[0][0].t, b0=Q.strokes[0][0].t;
+  const la=P.strokes.at(-1).at(-1).t-a0, lb=Q.strokes.at(-1).at(-1).t-b0, start=performance.now();
+  const step=()=>{ const e=performance.now()-start; paint($('rA'),P,a0+e); paint($('rB'),Q,b0+e); if(e<Math.max(la,lb)+300) anim=requestAnimationFrame(step); else drawStatic(); };
+  step(); };
+
+window.addEventListener('resize', ()=>{ A.redraw(); B.redraw(); if(last) drawStatic(); });
+
+// keep the saved original if the page reloads
+function snap(){ window.claude?.hot?.snapshot?.(()=>({original})); }
+function start(d){ if(d && d.original && Array.isArray(d.original.strokes)){ original=d.original; A.strokes=original.strokes.map(s=>s.slice()); } A.redraw(); B.redraw(); setState(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
