@@ -4,6 +4,7 @@
 2. [Finance Skills - Copilot - Microsoft Excel](#finance-skills)
 3. [Copilot - Microsoft Excel](#copilot-excel)
 4. [Copilot - Microsoft PowerPoint](#copilot-powerpoint)
+5. <a href="https://mohammadelmedawar.github.io/AI/SignatureChecker.html" target="_blank">Signature Checker</a>
 
 ---
 
