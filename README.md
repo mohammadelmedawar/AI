@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 
 1. [Teachable Machine](#teachable-machine)
 2. [Finance Skills - Copilot - Microsoft Excel](#finance-skills)
