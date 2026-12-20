@@ -1,4 +1,4 @@
-# Teachable Machine
+# TEACHABLE MACHINE
 
 <style>
 .copy-link { margin-top: 8px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: #ffffff; background: #0969da; border: 1px solid #0969da; border-radius: 6px; cursor: pointer; transition: background-color .2s; }
