@@ -1,4 +1,10 @@
-# TEACHABLE MACHINE
+# Teachable Machine
+
+<style>
+.copy-link { margin-top: 8px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: #ffffff; background: #0969da; border: 1px solid #0969da; border-radius: 6px; cursor: pointer; transition: background-color .2s; }
+.copy-link:hover { background: #0550ae; }
+.copy-link.copied { background: #1a7f37; border-color: #1a7f37; }
+</style>
 
 ## Input
 
@@ -7,37 +13,16 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image1_Input_Class1.jpg" width="250" alt="Car 1">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image1_Input_Class1.jpg" width="250" alt="Car 1"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class1.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image2_Input_Class1.jpg" width="250" alt="Car 2">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image2_Input_Class1.jpg" width="250" alt="Car 2"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class1.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image3_Input_Class1.jpg" width="250" alt="Car 3">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image3_Input_Class1.jpg" width="250" alt="Car 3"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class1.jpg">Copy link</button>
 </td>
 </tr>
 </table>
@@ -47,37 +32,16 @@ https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable
 <table>
 <tr>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image1_Input_Class2.jpg" width="250" alt="Motorcycle 1">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image1_Input_Class2.jpg" width="250" alt="Motorcycle 1"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class2.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image2_Input_Class2.jpg" width="250" alt="Motorcycle 2">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image2_Input_Class2.jpg" width="250" alt="Motorcycle 2"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class2.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image3_Input_Class2.jpg" width="250" alt="Motorcycle 3">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image3_Input_Class2.jpg" width="250" alt="Motorcycle 3"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class2.jpg">Copy link</button>
 </td>
 </tr>
 </table>
@@ -91,37 +55,16 @@ https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable
 <table>
 <tr>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image1_Output_Class1.jpg" width="250" alt="Car 1">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image1_Output_Class1.jpg" width="250" alt="Car 1"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class1.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image2_Output_Class1.jpg" width="250" alt="Car 2">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image2_Output_Class1.jpg" width="250" alt="Car 2"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class1.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image3_Output_Class1.jpg" width="250" alt="Car 3">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class1.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image3_Output_Class1.jpg" width="250" alt="Car 3"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class1.jpg">Copy link</button>
 </td>
 </tr>
 </table>
@@ -131,40 +74,35 @@ https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable
 <table>
 <tr>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image1_Output_Class2.jpg" width="250" alt="Motorcycle 1">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image1_Output_Class2.jpg" width="250" alt="Motorcycle 1"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class2.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image2_Output_Class2.jpg" width="250" alt="Motorcycle 2">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image2_Output_Class2.jpg" width="250" alt="Motorcycle 2"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class2.jpg">Copy link</button>
 </td>
 <td align="center" width="33%">
-<img src="Teachable_Machine/Image3_Output_Class2.jpg" width="250" alt="Motorcycle 3">
-<details>
-<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
-
-```
-https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class2.jpg
-```
-
-</details>
+<img src="Teachable_Machine/Image3_Output_Class2.jpg" width="250" alt="Motorcycle 3"><br>
+<button class="copy-link" data-link="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class2.jpg">Copy link</button>
 </td>
 </tr>
 </table>
+
+<script>
+document.querySelectorAll('.copy-link').forEach(function (btn) {
+  var timer;
+  btn.onclick = function () {
+    navigator.clipboard.writeText(btn.getAttribute('data-link'));
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.textContent = 'Copy link';
+      btn.classList.remove('copied');
+    }, 3000);
+  };
+});
+</script>
 
 ---
 
