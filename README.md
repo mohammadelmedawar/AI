@@ -1,3 +1,173 @@
+# Teachable Machine
+
+## Input
+
+### Class 1: Car
+
+<table>
+<tr>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image1_Input_Class1.jpg" width="250" alt="Car 1">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class1.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image2_Input_Class1.jpg" width="250" alt="Car 2">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class1.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image3_Input_Class1.jpg" width="250" alt="Car 3">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class1.jpg
+```
+
+</details>
+</td>
+</tr>
+</table>
+
+### Class 2: Motorcycle
+
+<table>
+<tr>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image1_Input_Class2.jpg" width="250" alt="Motorcycle 1">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Input_Class2.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image2_Input_Class2.jpg" width="250" alt="Motorcycle 2">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Input_Class2.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image3_Input_Class2.jpg" width="250" alt="Motorcycle 3">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Input_Class2.jpg
+```
+
+</details>
+</td>
+</tr>
+</table>
+
+---
+
+## Output
+
+### Class 1: Car
+
+<table>
+<tr>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image1_Output_Class1.jpg" width="250" alt="Car 1">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class1.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image2_Output_Class1.jpg" width="250" alt="Car 2">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class1.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image3_Output_Class1.jpg" width="250" alt="Car 3">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class1.jpg
+```
+
+</details>
+</td>
+</tr>
+</table>
+
+### Class 2: Motorcycle
+
+<table>
+<tr>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image1_Output_Class2.jpg" width="250" alt="Motorcycle 1">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image1_Output_Class2.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image2_Output_Class2.jpg" width="250" alt="Motorcycle 2">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image2_Output_Class2.jpg
+```
+
+</details>
+</td>
+<td align="center" width="33%">
+<img src="Teachable_Machine/Image3_Output_Class2.jpg" width="250" alt="Motorcycle 3">
+<details>
+<summary><img src="https://img.shields.io/badge/Copy%20link-0969da?style=for-the-badge&logo=github&logoColor=white" alt="Copy link"></summary>
+
+```
+https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Teachable_Machine/Image3_Output_Class2.jpg
+```
+
+</details>
+</td>
+</tr>
+</table>
+
+---
+
 # FINANCE SKILLS - COPILOT - MICROSOFT EXCEL
 
 ## 1. 3-statements
