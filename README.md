@@ -1,4 +1,4 @@
-# Teachable Machine
+# TEACHABLE MACHINE
 
 ## Input
 
