@@ -25,10 +25,11 @@ button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 <style>
 header{max-width:1200px;margin:0 auto;padding:28px 16px 12px}
 header h1{font-size:clamp(30px,6vw,46px);font-weight:800}
-header p{margin:10px 0 0;color:var(--soft);max-width:62ch}
+header p{margin:10px 0 0;color:var(--soft)}
+header h1 a{color:inherit;text-decoration:none}
 </style>
 <header>
-<h1>Can the AI spot a copied signature?</h1>
+<h1>Can the AI spot a copied <a href="https://raw.githubusercontent.com/mohammadelmedawar/AI/refs/heads/main/Signature_P_Smith.jpg" target="_blank" rel="noopener">signature</a>?</h1>
 <p>Sign once, then let someone copy your signature on the second pad while the AI checks its shape, stroke order, direction and speed.</p>
 </header>
 
@@ -96,8 +97,8 @@ main{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:18px}
 
 <style>
 #result h2{font-size:clamp(26px,4vw,34px);font-weight:800}
-.rgrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:800px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.full{border-top:1px solid var(--line);padding-top:20px}
 #verdict{font-size:15px;font-weight:600;display:inline-block;padding:4px 12px;border-radius:99px;margin-bottom:10px;background:var(--line);color:var(--ink)}
 #verdict.ok{background:var(--teal);color:#fff}#verdict.bad{background:var(--claret);color:#fff}
 .score{font-size:64px;font-weight:800;line-height:1;margin:6px 0 2px}
@@ -111,9 +112,14 @@ main{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:18px}
 .bar p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .replay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .replay figure{margin:0}
-.replay canvas{width:100%;aspect-ratio:2/1;background:var(--pad);border:1px solid var(--line);border-radius:8px;display:block}
+.replay canvas{width:100%;aspect-ratio:5/2;background:var(--pad);border:1px solid var(--line);border-radius:8px;display:block}
 .replay figcaption{font-size:13px;color:var(--soft);margin-top:4px}
 #empty p{color:var(--soft);max-width:75ch}
+.thr{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--pad)}
+.thr label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.thr label b{font-size:22px}
+.thr input{width:100%;height:44px;accent-color:var(--teal);margin:4px 0 0;cursor:pointer}
+.thr p{margin:2px 0 0;font-size:14px;color:var(--soft)}
 </style>
 <section class="card" id="result" aria-live="polite">
   <div id="empty">
@@ -127,9 +133,14 @@ main{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:18px}
         <span id="verdict">–</span>
         <h2 id="headline">–</h2>
         <div class="score" id="score">0<small> / 100 match</small></div>
+        <div class="thr">
+          <label for="thr">Pass mark (threshold)<b id="thrVal">80</b></label>
+          <input type="range" id="thr" min="0" max="100" step="1" value="80" aria-describedby="thrHelp">
+          <p id="thrHelp">A score at or above the pass mark counts as genuine. Drag left to be more lenient, right to be stricter.</p>
+        </div>
         <div class="bars" id="bars"></div>
       </div>
-      <div>
+      <div class="full">
         <div class="row" style="margin-top:0"><button id="play" class="main">▶ Replay both</button></div>
         <div class="replay">
           <figure><canvas id="rA"></canvas><figcaption>Original signature</figcaption></figure>
@@ -201,8 +212,7 @@ function check(orig, copy){
   const ratio = Q.dur/(Rf.dur||1), speed = sc(Math.abs(Math.log(ratio)), Math.log(1.8));
   const cdiff = Math.abs(Q.n-Rf.n), strokesS = cdiff===0?100: cdiff===1?55: 15;
   const total = Math.round(shape*.25 + order*.45 + speed*.2 + strokesS*.1);
-  const ok = total>=60 && order>=50 && speed>=35;
-  return {shape, order, speed, strokesS, total, ok, ratio, qn:Q.n, rn:Rf.n};
+  return {shape, order, speed, strokesS, total, ratio, qn:Q.n, rn:Rf.n};
 }
 
 // ---------- flow ----------
@@ -227,14 +237,12 @@ $('clearB').onclick = ()=>B.clear();
 $('checkB').onclick = ()=>{ if(!B.strokes.length||!original) return; show(B.take()); };
 $('again').onclick = ()=>{ B.clear(); $(window.innerWidth<800?'padA':'padB').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}); };
 $('reset').onclick = ()=>reset();
-function reset(){ original=null; last=null; A.strokes=[]; B.strokes=[]; A.redraw(); B.redraw(); setState(); $('saveA').disabled=true; $('out').hidden=true; $('empty').hidden=false; snap(); window.scrollTo({top:0,behavior:'smooth'}); }
+function reset(){ original=null; last=null; lastR=null; A.strokes=[]; B.strokes=[]; A.redraw(); B.redraw(); setState(); $('saveA').disabled=true; $('out').hidden=true; $('empty').hidden=false; snap(); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function show(copy){
-  const r = check(original, copy); last = copy;
+  const r = check(original, copy); last = copy; lastR = r;
   $('empty').hidden=true; $('out').hidden=false;
-  const v=$('verdict'); v.className = r.ok?'ok':'bad'; v.textContent = r.ok?'Looks genuine':'Suspicious';
-  const weakest = [['shape',r.shape],['order',r.order],['speed',r.speed],['strokes',r.strokesS]].sort((a,b)=>a[1]-b[1])[0][0];
-  $('headline').textContent = r.ok ? 'Matches how the original was signed' : r.shape>=60 && weakest!=='shape' ? 'The shape matches, but the way it was drawn does not' : 'Does not match the original signature';
+  verdict();
   $('score').innerHTML = r.total+'<small> / 100 match</small>';
   const sp = Math.abs(Math.log(r.ratio))<0.15 ? 'About the same speed as the original' : r.ratio>1 ? `${r.ratio.toFixed(1)}× slower than the original` : `${(1/r.ratio).toFixed(1)}× faster than the original`;
   const rows = [
@@ -248,6 +256,20 @@ function show(copy){
   drawStatic();
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+// ---------- threshold ----------
+let lastR = null, thr = 80;
+try { const v = parseInt(localStorage.getItem('sigThreshold'),10); if(v>=0 && v<=100) thr = v; } catch(e){}
+$('thr').value = thr; $('thrVal').textContent = thr;
+function verdict(){
+  const r = lastR; if(!r) return;
+  const ok = r.total >= thr;
+  const v=$('verdict'); v.className = ok?'ok':'bad'; v.textContent = ok?'Looks genuine':'Suspicious';
+  const weakest = [['shape',r.shape],['order',r.order],['speed',r.speed],['strokes',r.strokesS]].sort((a,b)=>a[1]-b[1])[0][0];
+  const low = Math.min(r.shape,r.order,r.speed,r.strokesS) < 50;
+  $('headline').textContent = ok ? (low ? 'Passes at this pass mark, but one check is weak' : 'Matches how the original was signed') : r.shape>=60 && weakest!=='shape' ? 'The shape matches, but the way it was drawn does not' : 'Does not match the original signature';
+}
+$('thr').addEventListener('input', ()=>{ thr = +$('thr').value; $('thrVal').textContent = thr; try{ localStorage.setItem('sigThreshold', thr); }catch(e){} verdict(); });
 
 // ---------- drawing & replay ----------
 function frame(sig, w, h){ const pts=sig.strokes.flat(), asp=sig.asp; let a=1e9,b=1e9,c=-1e9,d=-1e9; pts.forEach(p=>{a=Math.min(a,p.x);c=Math.max(c,p.x);b=Math.min(b,p.y);d=Math.max(d,p.y);});
